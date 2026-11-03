@@ -10,7 +10,7 @@ Thank you for contributing. This project welcomes bug reports, documentation imp
 
 ## Development Setup
 
-Follow the local setup steps in the [README](README.md). Use a virtual environment, install `requirements.txt`, and start Redis before running Celery tasks.
+Follow the local setup steps in the [README](README.md). Run `uv sync` to install dependencies from `uv.lock` (add packages with `uv add <package>`), and start Redis before running Celery tasks.
 
 ## Making Changes
 
@@ -22,8 +22,8 @@ Follow the local setup steps in the [README](README.md). Use a virtual environme
 ## Checks
 
 ```bash
-python manage.py check
-python manage.py test
+uv run python manage.py check
+uv run python manage.py test
 ```
 
 If your change affects translations, update the relevant message files and verify both supported languages.

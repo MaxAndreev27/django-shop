@@ -35,12 +35,10 @@ A Django 6 e-commerce application with a localized product catalog, session-base
    cd django-shop
    ```
 
-2. Create and activate a virtual environment, then install dependencies:
+2. Install [uv](https://docs.astral.sh/uv/) and sync dependencies (Python 3.12.16 from `.python-version` is installed automatically, `.venv` is created):
 
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
+   uv sync
    ```
 
 3. Start Redis in a separate terminal. For example, with Docker:
@@ -63,28 +61,28 @@ A Django 6 e-commerce application with a localized product catalog, session-base
 5. Prepare the database and start the development server:
 
    ```bash
-   python manage.py migrate
-   python manage.py runserver
+   uv run python manage.py migrate
+   uv run python manage.py runserver
    ```
 
 6. In another terminal, run the background worker when you need asynchronous order notifications:
    ```bash
-   celery -A config worker --loglevel=info
+   uv run celery -A config worker --loglevel=info
    ```
 
-The site is available at `http://127.0.0.1:8000/`. Flower can be started with `celery -A config flower --port=5555`.
+The site is available at `http://127.0.0.1:8000/`. Flower can be started with `uv run celery -A config flower --port=5555`.
 
 ## Tests
 
 Run the Django test suite with:
 
 ```bash
-python manage.py test
+uv run python manage.py test
 ```
 
 ## Deployment
 
-The repository includes a Dockerfile and a GitHub Actions workflow for deployment to Fly.io. Configure `FLY_API_TOKEN` as an Actions secret before deploying from the `main` branch.
+The repository includes a uv-based Dockerfile and a GitHub Actions workflow for deployment to Fly.io. Configure `FLY_API_TOKEN` as an Actions secret before deploying from the `main` branch.
 
 ## Contributing
 

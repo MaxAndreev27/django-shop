@@ -1,4 +1,5 @@
-fly.toml
+.venv
 .git/
 *.sqlite3
-.venv
+fly.toml
+__pycache__/

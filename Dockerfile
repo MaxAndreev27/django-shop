@@ -1,9 +1,15 @@
-ARG PYTHON_VERSION=3.13-slim
+ARG PYTHON_VERSION=3.12.16
 
-FROM python:${PYTHON_VERSION}
+FROM python:${PYTHON_VERSION}-slim
+
+COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /uvx /bin/
 
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    PATH="/code/.venv/bin:$PATH"
 
 # Встановлюємо системні бібліотеки, необхідні для роботи WeasyPrint
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -19,11 +25,9 @@ RUN mkdir -p /code
 
 WORKDIR /code
 
-COPY requirements.txt /tmp/requirements.txt
-RUN set -ex && \
-    pip install --upgrade pip && \
-    pip install -r /tmp/requirements.txt && \
-    rm -rf /root/.cache/
+COPY pyproject.toml uv.lock .python-version /code/
+RUN uv sync --frozen --no-dev --no-install-project
+
 COPY . /code
 
 ENV SECRET_KEY "RTl5FlZ7rVKklemNCyPJv9t32NBZ0atrVgzRNbGvDhLKCcvOZk"
