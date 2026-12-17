@@ -82,7 +82,7 @@ uv run python manage.py test
 
 ## Deployment
 
-The repository includes a uv-based Dockerfile and a GitHub Actions workflow for deployment to Fly.io. Configure `FLY_API_TOKEN` as an Actions secret before deploying from the `main` branch.
+The repository includes a uv-based Dockerfile and a GitHub Actions workflow for deployment to Fly.io. The workflow runs checks and tests on pull requests and pushes to `main`, and deploys only after they pass on a push to `main`. Configure `FLY_API_TOKEN` as an Actions secret.
 
 ## Contributing
 
